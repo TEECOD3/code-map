@@ -1,0 +1,169 @@
+@layer theme, base, tc, components, utilities;
+
+@import "tailwindcss";
+@import "teecode-ui/styles.css";
+@import "@xyflow/react/dist/style.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+:root {
+  --map-critical: #f87171;
+  --map-canvas: #050505;
+  --map-card: #0d0d0d;
+  --map-card-head: #151515;
+  --map-line: #262626;
+  --map-row-line: #1c1c1c;
+  --map-ink: #fafafa;
+  --map-muted: #a3a3a3;
+  --map-subtle: #8a8a8a;
+  --map-dot: #333333;
+  --map-edge: #525252;
+  --map-edge-active: #fafafa;
+  --map-focus: #1b1b2e;
+  --map-kind-component: #60a5fa;
+  --map-kind-hook: #a78bfa;
+  --map-kind-function: #a3a3a3;
+  --map-kind-object: #fbbf24;
+  --map-kind-class: #2dd4bf;
+  --map-kind-value: #8a8a8a;
+  --map-kind-module: #f472b6;
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-constant: #79c0ff;
+  --code-comment: #8b949e;
+  --code-function: #d2a8ff;
+  --code-type: #ffa657;
+  --code-tag: #7ee787;
+  --code-property: #79c0ff;
+  --code-definition: #ffa657;
+  --code-punctuation: #8b949e;
+  --code-invalid: #ffa198;
+  --code-active-line: rgb(255 255 255 / 0.03);
+  --code-selection: #3b3f73;
+  --code-match: rgb(250 204 21 / 0.18);
+}
+
+[data-tc-theme="light"] {
+  --map-critical: #b91c1c;
+  --map-canvas: #fafafa;
+  --map-card: #ffffff;
+  --map-card-head: #fafafa;
+  --map-line: #e4e4e7;
+  --map-row-line: #f0f0f2;
+  --map-ink: #18181b;
+  --map-muted: #52525b;
+  --map-subtle: #71717a;
+  --map-dot: #d4d4d8;
+  --map-edge: #a1a1aa;
+  --map-edge-active: #18181b;
+  --map-focus: #eef2ff;
+  --map-kind-component: #2563eb;
+  --map-kind-hook: #7c3aed;
+  --map-kind-function: #52525b;
+  --map-kind-object: #b45309;
+  --map-kind-class: #0f766e;
+  --map-kind-value: #a1a1aa;
+  --map-kind-module: #be185d;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-constant: #0550ae;
+  --code-comment: #6e7781;
+  --code-function: #8250df;
+  --code-type: #953800;
+  --code-tag: #116329;
+  --code-property: #0550ae;
+  --code-definition: #953800;
+  --code-punctuation: #57606a;
+  --code-invalid: #82071e;
+  --code-active-line: rgb(0 0 0 / 0.025);
+  --code-selection: #c7d2fe;
+  --code-match: rgb(250 204 21 / 0.25);
+}
+
+[data-tc-theme] {
+  --tc-color-bg-surface: var(--map-card);
+  --tc-color-bg-raised: var(--map-card);
+  --tc-color-border-subtle: var(--map-line);
+  --tc-color-border-default: var(--map-line);
+  --tc-color-text-primary: var(--map-ink);
+  --tc-color-text-secondary: var(--map-muted);
+}
+
+body {
+  background: var(--map-canvas);
+  color: var(--map-ink);
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+.react-flow {
+  --xy-background-color: var(--map-canvas);
+  --xy-edge-stroke: var(--map-edge);
+  --xy-edge-stroke-selected: var(--map-edge-active);
+  --xy-attribution-background-color: transparent;
+}
+
+.react-flow__attribution {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.react-flow__node-card {
+  cursor: default;
+}
+
+.react-flow__edge-path {
+  transition:
+    stroke 160ms ease,
+    opacity 160ms ease;
+}
+
+.react-flow__handle.map-handle {
+  width: 7px;
+  height: 7px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: var(--map-ink);
+}
+
+.react-flow__handle.map-handle-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.code-view .cm-scroller::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.code-view .cm-scroller::-webkit-scrollbar-thumb {
+  border: 3px solid var(--map-card);
+  border-radius: 999px;
+  background: var(--map-line);
+}
+
+:is(button, a, select, [role="button"]):not([class*="tc-"]):focus-visible {
+  outline: 2px solid var(--map-ink);
+  outline-offset: 2px;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__edge.animated path {
+    animation: none;
+  }
+}
