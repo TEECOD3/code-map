@@ -1,0 +1,92 @@
+.hero-dots {
+  background-image: radial-gradient(var(--map-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(transparent, #000 25%, #000 65%, transparent);
+}
+
+.hero-card {
+  animation: hero-settle 1s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation-delay: calc(var(--order) * 50ms);
+}
+
+.hero-line {
+  stroke: var(--map-edge);
+  stroke-width: 1.25;
+  stroke-dasharray: 100;
+  animation: hero-draw 600ms ease-out both;
+  animation-delay: calc(750ms + var(--order) * 70ms);
+  transition: stroke 200ms ease;
+}
+
+.hero-pulse {
+  stroke: var(--wire);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 16 184;
+  stroke-dashoffset: 17;
+  animation: hero-pulse 4.2s cubic-bezier(0.45, 0, 0.4, 1) infinite;
+  animation-delay: calc(1.7s + var(--order) * 430ms);
+}
+
+.hero-pulse-back {
+  animation-direction: reverse;
+}
+
+.hero-port {
+  fill: var(--map-ink);
+  animation: hero-appear 300ms ease-out both;
+  animation-delay: calc(700ms + var(--order) * 70ms);
+}
+
+.hero-wire {
+  transition: opacity 200ms ease;
+}
+
+svg[data-active] .hero-wire:not([data-lit]) {
+  opacity: 0.3;
+}
+
+.hero-wire[data-lit] .hero-line {
+  stroke: var(--wire);
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
+  }
+}
+
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+@keyframes hero-pulse {
+  0% {
+    stroke-dashoffset: 17;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes hero-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card,
+  .hero-line,
+  .hero-port {
+    animation: none;
+  }
+
+  .hero-pulse {
+    display: none;
+  }
+}
