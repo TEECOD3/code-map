@@ -3,7 +3,7 @@ import { useHotkeys } from "teecode-hooks";
 import { ThemeToggle } from "teecode-ui";
 import { ArrowRightIcon, FolderIcon } from "teecode-ui/icons";
 import { MapMark } from "@/components/MapMark";
-import { navigate, ROUTES } from "@/lib/routes";
+import { AUTHOR, navigate, ROUTES } from "@/lib/routes";
 import { cn } from "@/utils/cn";
 import { AppLink } from "./AppLink";
 import { Hero } from "./Hero";
@@ -135,7 +135,15 @@ export function LandingPage() {
 
       <footer className={cn(container, "mt-20")}>
         <div className="flex flex-wrap justify-between gap-3 border-t border-[var(--map-line)] py-8 text-[13.5px] text-[var(--map-muted)]">
-          <p>Code Map, by Temitope David</p>
+          <p>
+            Built by{" "}
+            <a
+              href={AUTHOR.PORTFOLIO}
+              className="text-[var(--map-ink)] underline underline-offset-4 hover:no-underline"
+            >
+              {AUTHOR.NAME}
+            </a>
+          </p>
           <a
             href="https://teecode-ui-docs.temitopedavid.xyz/"
             className="underline-offset-4 hover:text-[var(--map-ink)] hover:underline"

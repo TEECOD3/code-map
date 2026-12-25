@@ -2,6 +2,8 @@ import * as React from "react";
 
 const PATHS = { HOME: "/", MAP: "/map" } as const;
 
+export const AUTHOR = { NAME: "Temitope David", PORTFOLIO: "https://www.temitopedavid.xyz/" } as const;
+
 export interface MapLocation {
   path: string;
   project?: string;
