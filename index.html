@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-tc-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Map: see how your code fits together</title>
+    <meta
+      name="description"
+      content="Open a TypeScript or JavaScript project and see how its pages, components and hooks connect. It runs in your browser and nothing is uploaded."
+    />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Code Map" />
+    <meta property="og:description" content="See how a TypeScript or JavaScript project fits together." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem("code-map-theme") === "light")
+          document.documentElement.dataset.tcTheme = "light";
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
