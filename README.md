@@ -2,7 +2,7 @@
 
 See how a TypeScript or JavaScript project fits together. Open a folder and Code Map draws its pages, components, hooks and functions, with a line for each place one uses another.
 
-It runs in the browser and nothing is uploaded. Built with React, Vite, [Teecode UI](https://www.npmjs.com/package/teecode-ui) and [Teecode Hooks](https://www.npmjs.com/package/teecode-hooks).
+It runs in the browser and nothing is uploaded. Built with React, Vite and [Teecode Hooks](https://www.npmjs.com/package/teecode-hooks).
 
 ## Run it
 

@@ -144,12 +144,6 @@ export function LandingPage() {
               {AUTHOR.NAME}
             </a>
           </p>
-          <a
-            href="https://teecode-ui-docs.temitopedavid.xyz/"
-            className="underline-offset-4 hover:text-[var(--map-ink)] hover:underline"
-          >
-            Built with Teecode UI
-          </a>
         </div>
       </footer>
 
